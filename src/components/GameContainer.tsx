@@ -159,7 +159,7 @@ export function GameContainer({
                   if (navigator.share && /mobile|android|iphone|ipad/i.test(navigator.userAgent)) {
                     try {
                       await navigator.share({ title: "脑力星球 - 战绩分享", text: shareText, url });
-                    } catch (e) {}
+                    } catch {}
                   } else {
                     navigator.clipboard.writeText(shareText + " " + url);
                     alert("战绩已复制到剪贴板！");

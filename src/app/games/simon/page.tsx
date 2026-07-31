@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { GameContainer } from "@/components/GameContainer";
 import { useGameSession } from "@/hooks/useGameSession";
 import { playSound } from "@/lib/audio";
@@ -57,7 +57,7 @@ export default function SimonGame() {
     gameStateRef.current = session.gameState;
   }, [session.gameState]);
 
-  const playSequence = async (seq: number[]) => {
+  const playSequence = useCallback(async (seq: number[]) => {
     setPhase("watching");
     setActivePad(null);
 
@@ -80,20 +80,23 @@ export default function SimonGame() {
 
     setPhase("playing");
     setUserStep(0);
-  };
+  }, []);
 
-  const startNextRound = (currentSeq: number[]) => {
-    const nextPadId = Math.floor(Math.random() * 4);
-    const newSeq = [...currentSeq, nextPadId];
-    setSequence(newSeq);
-    playSequence(newSeq);
-  };
+  const startNextRound = useCallback(
+    (currentSeq: number[]) => {
+      const nextPadId = Math.floor(Math.random() * 4);
+      const newSeq = [...currentSeq, nextPadId];
+      setSequence(newSeq);
+      playSequence(newSeq);
+    },
+    [playSequence]
+  );
 
   useEffect(() => {
     if (session.gameState === "playing" && phase === "idle") {
       startNextRound([]);
     }
-  }, [session.gameState, phase]);
+  }, [session.gameState, phase, startNextRound]);
 
   const handlePadClick = (padId: number) => {
     if (phase !== "playing") return;

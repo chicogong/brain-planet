@@ -7,7 +7,6 @@ import { Lock } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { InstallBanner } from "@/components/InstallBanner";
-import { DailyMissionCard } from "@/components/DailyMissionCard";
 
 const container = {
   hidden: { opacity: 0 },
@@ -33,11 +32,9 @@ export default function Home() {
           脑力星球
         </h2>
         <p className="text-indigo-600/80 font-semibold md:text-lg">
-          每天 10 分钟，点亮五维脑力星图 ✨
+          自由选择一款小游戏，轻松探索与发现 ✨
         </p>
       </div>
-
-      <DailyMissionCard />
 
       <Link
         href="/adventure"

@@ -92,7 +92,7 @@ export default function SchulteGridGame() {
       shareText={`我在「脑力星球」的舒尔特方格（${gridSize}x${gridSize}）挑战中，只用了 ${formatTime(elapsedTime)} 秒通关！快来看看你的专注力如何！`}
       wonContent={
         <p className="text-gray-500 font-medium mb-6 text-center">
-          你的专注力超过了 95% 的小朋友！
+          这次挑战已完成，记下自己的用时，下次和自己比较。
           <br />
           最终用时: <span className="text-indigo-600 font-bold">{formatTime(elapsedTime)} 秒</span>
         </p>
@@ -102,7 +102,7 @@ export default function SchulteGridGame() {
           <h2 className="text-2xl font-bold text-gray-800 mb-4">舒尔特方格</h2>
           <p className="text-gray-500 max-w-sm mx-auto mb-6">
             按顺序点击 1 到 {gridSize * gridSize}。<br />
-            这是提升专注力和视觉广度的最经典训练！
+            这是一个按顺序寻找数字的视觉扫描小游戏。
           </p>
           <div className="flex gap-4 justify-center">
             <button

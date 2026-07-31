@@ -141,7 +141,7 @@ export const useUserStore = create<UserState>()(
             setTimeout(() => get().unlockBadge("streak_3"), 500);
           }
 
-          set((state) => ({
+          set(() => ({
             lastLoginDate: today,
             streakDays: newStreak,
           }));

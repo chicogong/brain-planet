@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { GameContainer } from "@/components/GameContainer";
 import { useGameSession } from "@/hooks/useGameSession";
 import { motion } from "framer-motion";
@@ -20,7 +20,7 @@ export default function SpaceTrackerGame() {
 
   const shuffleTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const startGameRound = () => {
+  const startGameRound = useCallback(() => {
     // Reset positions
     const newPositions = [0, 1, 2];
     setPositions(newPositions);
@@ -65,13 +65,13 @@ export default function SpaceTrackerGame() {
 
       shuffleTimerRef.current = setTimeout(shuffleStep, speed);
     }, 2000);
-  };
+  }, [session.score]);
 
   useEffect(() => {
     if (session.gameState === "playing" && phase === "idle") {
       startGameRound();
     }
-  }, [session.gameState, phase]);
+  }, [session.gameState, phase, startGameRound]);
 
   // Clean up
   useEffect(() => {

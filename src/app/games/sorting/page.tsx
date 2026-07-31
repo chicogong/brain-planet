@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import { GameContainer } from "@/components/GameContainer";
 import { useGameSession } from "@/hooks/useGameSession";
 import { playSound, vibrate } from "@/lib/audio";

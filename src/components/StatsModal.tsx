@@ -81,7 +81,7 @@ export function StatsModal() {
                 className="w-full flex items-center justify-center gap-2 bg-indigo-500 text-white font-bold py-4 rounded-2xl hover:bg-indigo-600 transition-colors shadow-lg shadow-indigo-500/30"
               >
                 <BarChart2 className="w-5 h-5" />
-                查看能力雷达图 (家长)
+                查看游玩记录 (家长)
               </Link>
             </motion.div>
           </div>

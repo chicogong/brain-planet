@@ -31,13 +31,12 @@ export const metadata: Metadata = {
   },
   title: "脑力星球 (Brain Planet) - 免费免登陆的儿童益智游戏平台",
   description:
-    "精选全球优质儿童益智游戏，涵盖数学思维、逻辑推理、色彩感知。全免费、免登陆、无广告打扰，完美支持离线游玩的家长育儿神器。",
+    "儿童益智小游戏集合，涵盖数字、逻辑、色彩与观察玩法。免费、免登录、无广告，支持离线游玩。",
   keywords: [
     "儿童益智游戏",
     "免费无需登陆",
-    "数学思维训练",
-    "全脑开发",
-    "育儿神器",
+    "数学小游戏",
+    "逻辑小游戏",
     "在线数独",
     "24点游戏",
     "宝宝学数学",
@@ -45,7 +44,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Aimake" }],
   openGraph: {
     title: "脑力星球 (Brain Planet) - 免费免登陆的儿童益智游戏平台",
-    description: "精选全球优质益智游戏，不收集隐私，无广告打扰，纯净的儿童脑力训练营。",
+    description: "儿童益智小游戏集合，不收集隐私，无广告打扰，支持离线游玩。",
     url: "https://kids.aimake.cc",
     siteName: "脑力星球 (Brain Planet)",
     images: [
@@ -61,7 +60,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "脑力星球 - 儿童益智训练营",
+    title: "脑力星球 - 儿童益智游戏站",
     description: "全免费、免登陆、支持离线的儿童益智游戏集合！",
   },
   icons: {
@@ -84,9 +83,17 @@ export const metadata: Metadata = {
   },
 };
 
-import Script from "next/script";
-
 import { AimakeOrbit } from "@/components/AimakeOrbit";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "脑力星球 (Brain Planet)",
+  url: "https://kids.aimake.cc",
+  description: "面向儿童的免费益智小游戏集合，包含数字、逻辑、色彩、观察与音乐玩法。",
+  applicationCategory: "EducationalGame",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "CNY" },
+};
 
 export default function RootLayout({
   children,
@@ -95,27 +102,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN">
-      <head>
-        <Script id="json-ld" type="application/ld+json" strategy="beforeInteractive">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: "脑力星球 (Brain Planet)",
-            url: "https://kids.aimake.cc",
-            description:
-              "专为 3-12 岁设计的免费儿童益智游戏平台，涵盖数学思维、逻辑推理等全脑开发内容。",
-            applicationCategory: "EducationalGame",
-            offers: {
-              "@type": "Offer",
-              price: "0",
-              priceCurrency: "CNY",
-            },
-          })}
-        </Script>
-      </head>
       <body
         className={`${nunito.variable} ${geistMono.variable} antialiased min-h-screen bg-gray-50 flex flex-col`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
         <TopBar />
         <main className="max-w-5xl mx-auto p-4 md:p-8 flex-1 w-full flex flex-col">{children}</main>
 

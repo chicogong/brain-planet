@@ -2,7 +2,7 @@
 
 import { useUserStore } from "@/store/useUserStore";
 import { useStore } from "@/store/useStore";
-import { Flame, Star, Share2, Volume2, VolumeX, Gift, Music4 } from "lucide-react";
+import { Share2, VolumeX, Gift, Music4 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect } from "react";
@@ -60,13 +60,13 @@ export function TopBar() {
             onClick={async () => {
               const shareData = {
                 title: "脑力星球 - 免费儿童益智平台",
-                text: "我发现了一个超棒的儿童脑力训练营，无需登陆，没有广告，还能离线玩！",
+                text: "我发现了一个儿童益智游戏站，无需登录，没有广告，还能离线玩！",
                 url: "https://kids.aimake.cc",
               };
               if (navigator.share && /mobile|android|iphone|ipad/i.test(navigator.userAgent)) {
                 try {
                   await navigator.share(shareData);
-                } catch (err) {
+                } catch {
                   // user cancelled
                 }
               } else {

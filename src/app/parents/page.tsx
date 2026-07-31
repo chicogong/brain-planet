@@ -95,23 +95,23 @@ export default function ParentsDashboard() {
 
   // Calculate radar chart / stats data
   const dimensionStats = {
-    逻辑思维: 0,
-    记忆认知: 0,
-    专注反应: 0,
-    空间观察: 0,
-    艺术启蒙: 0,
+    数字逻辑: 0,
+    记忆观察: 0,
+    反应追踪: 0,
+    空间玩法: 0,
+    音乐创作: 0,
   };
 
   const dimensionMapping: Record<string, keyof typeof dimensionStats> = {
-    "math-24": "逻辑思维",
-    sudoku: "逻辑思维",
-    "pattern-master": "逻辑思维",
-    memory: "记忆认知",
-    "color-match": "记忆认知",
-    schulte: "专注反应",
-    "whack-a-mole": "专注反应",
-    "shadow-match": "空间观察",
-    piano: "艺术启蒙",
+    "math-24": "数字逻辑",
+    sudoku: "数字逻辑",
+    "pattern-master": "数字逻辑",
+    memory: "记忆观察",
+    "color-match": "记忆观察",
+    schulte: "反应追踪",
+    "whack-a-mole": "反应追踪",
+    "shadow-match": "空间玩法",
+    piano: "音乐创作",
   };
 
   Object.entries(gameStats).forEach(([gameId, count]) => {
@@ -121,12 +121,11 @@ export default function ParentsDashboard() {
     }
   });
 
-  const maxStat = Math.max(...Object.values(dimensionStats), 10);
+  const maxStat = Math.max(...Object.values(dimensionStats), 1);
   const chartData = Object.entries(dimensionStats).map(([subject, val]) => ({
     subject,
-    // Add a base value so the radar chart doesn't look empty when they just started
-    value: val + Math.floor(maxStat * 0.2),
-    fullMark: maxStat * 1.2,
+    value: val,
+    fullMark: maxStat,
     actual: val,
   }));
 
@@ -140,8 +139,8 @@ export default function ParentsDashboard() {
           <ArrowLeft className="w-6 h-6 text-gray-600" />
         </Link>
         <div>
-          <h1 className="text-2xl font-black text-gray-800">成长数据中心</h1>
-          <p className="text-sm text-gray-500">所有数据仅在本地保存，保护孩子隐私</p>
+          <h1 className="text-2xl font-black text-gray-800">本机游玩记录</h1>
+          <p className="text-sm text-gray-500">只记录游戏启动次数，不评估或诊断孩子能力</p>
         </div>
       </div>
 
@@ -169,13 +168,13 @@ export default function ParentsDashboard() {
         </div>
       </div>
 
-      {/* Radar Chart Section */}
+      {/* Play distribution chart */}
       <div className="w-full bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-sm mb-8">
         <div className="flex items-center gap-2 mb-6">
           <Compass className="w-6 h-6 text-indigo-500" />
-          <h2 className="text-xl font-bold text-gray-800">多元能力雷达图</h2>
+          <h2 className="text-xl font-bold text-gray-800">游戏类型分布</h2>
           <p className="text-sm text-gray-400 ml-auto hidden sm:block">
-            基于各维度游戏的游玩频次综合测算
+            基于各类游戏的本机启动次数
           </p>
         </div>
         <div className="w-full h-[300px] sm:h-[400px]">
@@ -192,7 +191,7 @@ export default function ParentsDashboard() {
                   _value: unknown,
                   _name: unknown,
                   props: { payload?: { actual?: number } }
-                ) => [`${props.payload?.actual ?? 0} 次训练`, "游玩频次"]}
+                ) => [`${props.payload?.actual ?? 0} 次开始`, "游玩记录"]}
                 contentStyle={{
                   borderRadius: "16px",
                   border: "none",
@@ -200,7 +199,7 @@ export default function ParentsDashboard() {
                 }}
               />
               <Radar
-                name="能力值"
+                name="启动次数"
                 dataKey="value"
                 stroke="#6366f1"
                 fill="#818cf8"

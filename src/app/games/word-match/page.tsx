@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, Undo2 } from "lucide-react";
@@ -36,7 +36,7 @@ export default function WordMatchGame() {
   );
   const [usedIndices, setUsedIndices] = useState<Set<number>>(new Set());
 
-  const { gameState, score, initGame, handleCorrect, handleWrong, setGameState } = useGameSession({
+  const { gameState, score, initGame, handleCorrect, handleWrong } = useGameSession({
     gameId: "word-match",
     winCondition: (_, totalCorrect) => totalCorrect >= 3, // Win after 3 words
   });

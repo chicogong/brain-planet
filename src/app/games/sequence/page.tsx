@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { motion, Reorder } from "framer-motion";
+import { useState } from "react";
+import { Reorder } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { GameContainer } from "@/components/GameContainer";
 import { useGameSession } from "@/hooks/useGameSession";

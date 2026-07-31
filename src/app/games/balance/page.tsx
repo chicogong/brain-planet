@@ -1,13 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { GameContainer } from "@/components/GameContainer";
 import { useGameSession } from "@/hooks/useGameSession";
 import { playSound, vibrate } from "@/lib/audio";
 import { tts } from "@/lib/tts";
-import { Undo2, RefreshCw } from "lucide-react";
 
 export default function BalanceGame() {
   const [targetWeight, setTargetWeight] = useState(0);

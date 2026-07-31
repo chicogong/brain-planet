@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { GameContainer } from "@/components/GameContainer";
 import { useGameSession } from "@/hooks/useGameSession";
 import { motion, AnimatePresence } from "framer-motion";
@@ -83,7 +83,7 @@ export default function EmotionGame() {
   const [currentScenario, setCurrentScenario] = useState<Scenario | null>(null);
   const [feedback, setFeedback] = useState<"none" | "correct" | "wrong">("none");
 
-  const startRound = () => {
+  const startRound = useCallback(() => {
     // Pick a random scenario different from the current one
     let nextScenario = SCENARIOS[Math.floor(Math.random() * SCENARIOS.length)];
     while (currentScenario && nextScenario.id === currentScenario.id) {
@@ -94,13 +94,13 @@ export default function EmotionGame() {
     const shuffledOptions = [...nextScenario.options].sort(() => Math.random() - 0.5);
     setCurrentScenario({ ...nextScenario, options: shuffledOptions });
     setFeedback("none");
-  };
+  }, [currentScenario]);
 
   useEffect(() => {
     if (session.gameState === "playing" && !currentScenario) {
       startRound();
     }
-  }, [session.gameState, currentScenario]);
+  }, [session.gameState, currentScenario, startRound]);
 
   const handleOptionClick = (value: Emotion) => {
     if (feedback !== "none" || !currentScenario) return;

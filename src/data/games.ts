@@ -166,7 +166,7 @@ export const games: Game[] = [
     id: "space-tracker",
     name: "星际追踪",
     category: "反应与专注",
-    tags: ["动态视觉", "注意力缺陷干预"],
+    tags: ["动态视觉", "视觉追踪"],
     path: "/games/space-tracker",
     difficulty: "自适应",
     bgColor: "bg-indigo-100",

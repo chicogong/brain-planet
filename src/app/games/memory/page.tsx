@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import { GameContainer } from "@/components/GameContainer";
 import { useGameSession } from "@/hooks/useGameSession";
-import { playSound, vibrate } from "@/lib/audio";
 import { tts } from "@/lib/tts";
 
 const EMOJIS = ["🐶", "🐱", "🐭", "🐹", "🐰", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐮"];
@@ -22,7 +21,7 @@ export default function MemoryGame() {
   const [moves, setMoves] = useState(0);
   const [pairsToPlay, setPairsToPlay] = useState(6);
 
-  const { gameState, score, initGame, handleCorrect, handleWrong, setGameState } = useGameSession({
+  const { gameState, score, initGame, handleCorrect, handleWrong } = useGameSession({
     gameId: "memory",
     winCondition: (_, totalCorrect) => totalCorrect >= pairsToPlay,
     onWin: () => {

@@ -17,13 +17,12 @@ interface Cell {
 }
 
 const MAZE_SIZE = 8; // 8x8 maze for kids
+const GOAL_POS = { x: MAZE_SIZE - 1, y: MAZE_SIZE - 1 } as const;
 
 export default function MazeGame() {
   const [maze, setMaze] = useState<Cell[][]>([]);
   const [playerPos, setPlayerPos] = useState({ x: 0, y: 0 });
-  const goalPos = { x: MAZE_SIZE - 1, y: MAZE_SIZE - 1 };
-
-  const { gameState, score, initGame, handleCorrect, setGameState } = useGameSession({
+  const { gameState, score, initGame, handleCorrect } = useGameSession({
     gameId: "maze",
     winCondition: (_, totalCorrect) => totalCorrect >= 1, // Win per maze
   });
@@ -118,7 +117,7 @@ export default function MazeGame() {
           const newPos = { x: prev.x + dx, y: prev.y + dy };
 
           // Check win
-          if (newPos.x === goalPos.x && newPos.y === goalPos.y) {
+          if (newPos.x === GOAL_POS.x && newPos.y === GOAL_POS.y) {
             setTimeout(() => handleCorrect(), 100);
           }
 
@@ -129,7 +128,7 @@ export default function MazeGame() {
         }
       });
     },
-    [gameState, maze, goalPos, handleCorrect]
+    [gameState, maze, handleCorrect]
   );
 
   // Keyboard controls
@@ -202,7 +201,7 @@ export default function MazeGame() {
                     }}
                   >
                     {/* Goal */}
-                    {x === goalPos.x && y === goalPos.y && (
+                    {x === GOAL_POS.x && y === GOAL_POS.y && (
                       <motion.div
                         animate={{ scale: [1, 1.2, 1], opacity: [0.8, 1, 0.8] }}
                         transition={{ repeat: Infinity, duration: 1.5 }}
