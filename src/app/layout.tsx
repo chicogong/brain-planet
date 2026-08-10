@@ -49,10 +49,10 @@ export const metadata: Metadata = {
     siteName: "脑力星球 (Brain Planet)",
     images: [
       {
-        url: "https://kids.aimake.cc/logo.jpg",
+        url: "https://kids.aimake.cc/brand/aimake-icon-512.png",
         width: 800,
         height: 600,
-        alt: "脑力星球 (Brain Planet)",
+        alt: "Aimake · 脑力星球 (Brain Planet)",
       },
     ],
     locale: "zh_CN",
