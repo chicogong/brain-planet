@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useUserStore, AVAILABLE_BADGES } from "@/store/useUserStore";
 import { useStore } from "@/store/useStore";
 import Link from "next/link";
@@ -22,9 +22,16 @@ export default function ParentsDashboard() {
   const [error, setError] = useState(false);
 
   // Math problem for parent gate
-  const [num1] = useState(() => Math.floor(Math.random() * 5) + 6); // 6-10
-  const [num2] = useState(() => Math.floor(Math.random() * 5) + 6); // 6-10
+  const [problem, setProblem] = useState({ num1: 6, num2: 6 });
+  const { num1, num2 } = problem;
   const correctAnswer = num1 * num2;
+
+  useEffect(() => {
+    setProblem({
+      num1: Math.floor(Math.random() * 5) + 6,
+      num2: Math.floor(Math.random() * 5) + 6,
+    });
+  }, []);
 
   // Store data
   const store = useStore(useUserStore, (state) => state);

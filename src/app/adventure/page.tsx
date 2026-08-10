@@ -19,7 +19,7 @@ export default function AdventurePage() {
   if (!mounted) return null;
 
   return (
-    <div className="w-full max-w-2xl mx-auto flex flex-col items-center pb-24 relative">
+    <main className="w-full max-w-2xl mx-auto flex flex-col items-center pb-24 relative">
       <div className="mb-10 text-center relative z-10">
         <h1 className="text-4xl font-black text-gray-800 mb-2 mt-4 tracking-tight flex items-center justify-center gap-2">
           🚀 星际航线
@@ -138,6 +138,6 @@ export default function AdventurePage() {
           </p>
         </motion.div>
       )}
-    </div>
+    </main>
   );
 }
